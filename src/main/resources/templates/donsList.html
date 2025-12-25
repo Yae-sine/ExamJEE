@@ -1,0 +1,49 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title>Liste des dons</title>
+</head>
+<body>
+
+<h1>Liste des dons</h1>
+<h2 th:text="${action.titre}"></h2>
+
+<p>Description : <span th:text="${action.description}"></span></p>
+<p>Montant objectif : <span th:text="${action.montant}"></span> DH</p>
+<p>Etat : <span th:text="${action.etat}"></span></p>
+
+<hr>
+
+<p><b>Montant total collecte :</b> <span th:text="${montantTotal}"></span> DH</p>
+
+<p th:if="${montantTotal < action.montant}" style="color: red;">
+    Attention : Objectif pas encore atteint !
+</p>
+
+<p th:if="${montantTotal >= action.montant}" style="color: green;">
+    Objectif atteint !
+</p>
+
+<hr>
+
+<h3>Liste des dons :</h3>
+
+<table border="1" th:if="${not #lists.isEmpty(dons)}">
+    <tr>
+        <th>ID</th>
+        <th>Titre</th>
+        <th>Montant</th>
+        <th>Type</th>
+    </tr>
+    <tr th:each="don : ${dons}">
+        <td th:text="${don.id}"></td>
+        <td th:text="${don.titre}"></td>
+        <td th:text="${don.montant}"></td>
+        <td th:text="${don.type}"></td>
+    </tr>
+</table>
+
+<p th:if="${#lists.isEmpty(dons)}">Aucun don pour cette action.</p>
+
+</body>
+</html>
